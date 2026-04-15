@@ -8,7 +8,6 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from src.graph import build_research_graph, create_initial_state
-from src.state import ResearchState
 
 
 @pytest.fixture
@@ -62,13 +61,32 @@ def mock_dependencies() -> dict:
             # Writer response
             MagicMock(content=json.dumps({
                 "title": "AI Agent Analysis",
-                "executive_summary": "AI agents are transforming enterprise workflows with significant ROI.",
+                "executive_summary": "AI agents transform workflows.",
                 "sections": [
-                    {"heading": "Market", "content": "Growing rapidly with 40% YoY.", "key_points": ["40% growth"]},
-                    {"heading": "Tech", "content": "LangGraph leads frameworks.", "key_points": ["LangGraph dominant"]},
-                    {"heading": "Cost", "content": "$0.12 per run average.", "key_points": ["$0.12/run"]},
+                    {
+                        "heading": "Market",
+                        "content": "Growing rapidly.",
+                        "key_points": ["40% growth"],
+                    },
+                    {
+                        "heading": "Tech",
+                        "content": "LangGraph leads.",
+                        "key_points": ["LangGraph dominant"],
+                    },
+                    {
+                        "heading": "Cost",
+                        "content": "$0.12 per run.",
+                        "key_points": ["$0.12/run"],
+                    },
                 ],
-                "insights": [{"claim": "Growth", "evidence": "Data", "confidence": 0.9, "sources": ["url"]}],
+                "insights": [
+                    {
+                        "claim": "Growth",
+                        "evidence": "Data",
+                        "confidence": 0.9,
+                        "sources": ["url"],
+                    },
+                ],
                 "sources": ["https://example.com"],
                 "quality_score": 0.85,
             })),

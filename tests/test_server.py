@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import json
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -73,3 +73,44 @@ class TestResearchEndpoint:
     def test_missing_query_rejected(self, client: TestClient) -> None:
         response = client.post("/research", json={})
         assert response.status_code == 422
+
+
+class TestGetGraph:
+    def test_get_graph_creates_graph_with_real_deps(self) -> None:
+        """Test _get_graph wires up real dependencies (with mocked imports)."""
+        mock_graph = MagicMock()
+
+        with (
+            patch.dict(
+                "os.environ",
+                {"ANTHROPIC_API_KEY": "test-key", "TAVILY_API_KEY": "test-tavily"},
+            ),
+            patch("src.server.build_research_graph", return_value=mock_graph),
+        ):
+            from src.server import _get_graph
+
+            with (
+                patch("src.server.build_research_graph", return_value=mock_graph),
+            ):
+                # We need to mock the lazy imports inside _get_graph
+                # Patch them as builtins that _get_graph will import
+                mock_anthropic_mod = MagicMock()
+                mock_tavily_mod = MagicMock()
+                mock_httpx_mod = MagicMock()
+
+                import builtins
+
+                original_import = builtins.__import__
+
+                def mock_import(name: str, *args: Any, **kwargs: Any) -> Any:
+                    if name == "langchain_anthropic":
+                        return mock_anthropic_mod
+                    if name == "tavily":
+                        return mock_tavily_mod
+                    if name == "httpx":
+                        return mock_httpx_mod
+                    return original_import(name, *args, **kwargs)
+
+                with patch("builtins.__import__", side_effect=mock_import):
+                    result = _get_graph()
+                assert result is mock_graph

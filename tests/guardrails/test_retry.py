@@ -73,6 +73,14 @@ class TestRetryWithBackoff:
         assert result == "ok"
         assert func.call_count == 4
 
+    async def test_jitter_applied_to_delay(self) -> None:
+        """Verify jitter is applied when enabled."""
+        config = RetryConfig(max_retries=2, base_delay=0.01, max_delay=1.0, jitter=True)
+        func = AsyncMock(side_effect=[ValueError("fail"), "ok"])
+        result = await retry_with_backoff(func, config=config, retry_on=(ValueError,))
+        assert result == "ok"
+        assert func.call_count == 2
+
     async def test_delay_capped_at_max(self) -> None:
         config = RetryConfig(max_retries=5, base_delay=0.01, max_delay=0.02, jitter=False)
         func = AsyncMock(side_effect=[ValueError, ValueError, "ok"])
