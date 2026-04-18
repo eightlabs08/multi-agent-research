@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.guardrails.output_validator import score_report_quality
+from src.guardrails.output_validator import score_report_quality, strip_markdown_fences
 from src.state import ErrorRecord, Report, ResearchState
 
 _WRITER_PROMPT = """Write a comprehensive research report based on the following analysis.
@@ -41,7 +41,7 @@ Produce the report as JSON:
 }}
 
 Include at least 3 sections. Be thorough and cite sources.
-Return ONLY the JSON, no other text.
+Return ONLY the raw JSON, no markdown fences, no explanation.
 """
 
 
@@ -79,7 +79,7 @@ async def writer_node(state: ResearchState, *, llm: Any) -> dict[str, Any]:
 
     try:
         response = await llm.ainvoke(prompt)
-        report = Report.model_validate_json(response.content)
+        report = Report.model_validate_json(strip_markdown_fences(response.content))
         computed_score = score_report_quality(report)
         report = report.model_copy(update={"quality_score": computed_score})
     except Exception as e:

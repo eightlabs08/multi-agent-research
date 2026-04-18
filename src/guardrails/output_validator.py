@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from typing import TypeVar
 
 from pydantic import BaseModel
@@ -15,6 +16,13 @@ T = TypeVar("T", bound=BaseModel)
 
 class ValidationError(Exception):
     """Raised when output validation fails."""
+
+
+def strip_markdown_fences(text: str) -> str:
+    """Strip markdown code fences (```json ... ```) from LLM output."""
+    stripped = re.sub(r"^```(?:json)?\s*\n?", "", text.strip())
+    stripped = re.sub(r"\n?```\s*$", "", stripped)
+    return stripped.strip()
 
 
 def validate_output(raw: str, model: type[T]) -> T:

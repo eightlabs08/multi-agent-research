@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from src.guardrails.output_validator import strip_markdown_fences
 from src.state import ErrorRecord, Insight, ResearchState
 
 _ANALYST_PROMPT = """Analyze the following scraped data and extract key insights.
@@ -30,7 +31,7 @@ Focus on:
 - Comparisons between technologies
 - Practical implications
 
-Return ONLY the JSON array, no other text.
+Return ONLY the raw JSON array, no markdown fences, no explanation.
 """
 
 
@@ -56,7 +57,7 @@ async def analyst_node(state: ResearchState, *, llm: Any) -> dict[str, Any]:
 
     try:
         response = await llm.ainvoke(prompt)
-        raw_insights = json.loads(response.content)
+        raw_insights = json.loads(strip_markdown_fences(response.content))
         new_insights = [Insight.model_validate(item) for item in raw_insights]
     except Exception as e:
         return {

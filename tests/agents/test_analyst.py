@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from src.agents.analyst import analyst_node
-from src.state import Insight, ResearchState, ScrapedItem
+from src.state import Insight, ResearchState
 
 
 @pytest.fixture
@@ -68,7 +68,10 @@ class TestAnalystNode:
         assert len(result.get("analysis", [])) == 0
 
     async def test_appends_to_existing_insights(
-        self, scraped_research_state: ResearchState, mock_llm_analyst: MagicMock, sample_insight: Insight
+        self,
+        scraped_research_state: ResearchState,
+        mock_llm_analyst: MagicMock,
+        sample_insight: Insight,
     ) -> None:
         state = {**scraped_research_state, "analysis": [sample_insight]}
         result = await analyst_node(state, llm=mock_llm_analyst)

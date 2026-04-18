@@ -35,6 +35,6 @@ def load_config() -> Config:
         anthropic_api_key=anthropic_key,
         tavily_api_key=tavily_key,
         openai_api_key=os.environ.get("OPENAI_API_KEY"),
-        port=int(os.environ.get("PORT", "8000")),
+        port=int(os.environ.get("PORT", "8005")),
         log_level=os.environ.get("LOG_LEVEL", "info"),
     )

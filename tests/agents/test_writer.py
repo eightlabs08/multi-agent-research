@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from src.agents.writer import writer_node
-from src.state import Insight, Report, ResearchState
+from src.state import Report, ResearchState
 
 
 @pytest.fixture
@@ -19,7 +19,9 @@ def mock_llm_writer() -> MagicMock:
             content=json.dumps(
                 {
                     "title": "AI Agents Market Analysis 2026",
-                    "executive_summary": "The multi-agent AI market is projected to reach $47B by 2030.",
+                    "executive_summary": (
+                        "The multi-agent AI market is projected to reach $47B by 2030."
+                    ),
                     "sections": [
                         {
                             "heading": "Market Overview",
@@ -29,7 +31,10 @@ def mock_llm_writer() -> MagicMock:
                         {
                             "heading": "Technology Trends",
                             "content": "LangGraph and similar frameworks are gaining traction.",
-                            "key_points": ["LangGraph leads in enterprise", "Supervisor pattern dominant"],
+                            "key_points": [
+                                "LangGraph leads in enterprise",
+                                "Supervisor pattern dominant",
+                            ],
                         },
                     ],
                     "insights": [

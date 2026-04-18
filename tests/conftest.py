@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
 from src.state import (
-    ErrorRecord,
     Insight,
     Report,
     ReportSection,
@@ -51,7 +49,10 @@ def sample_scraped_item() -> ScrapedItem:
     return ScrapedItem(
         url="https://example.com/test",
         title="Test Article",
-        content="AI agents are transforming automation. Multi-agent systems enable complex workflows.",
+        content=(
+            "AI agents are transforming automation. "
+            "Multi-agent systems enable complex workflows."
+        ),
         source="tavily",
     )
 

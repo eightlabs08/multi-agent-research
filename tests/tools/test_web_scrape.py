@@ -16,7 +16,10 @@ def mock_http_client() -> MagicMock:
     client = MagicMock()
     response = MagicMock()
     response.status_code = 200
-    response.text = "<html><head><title>Test Page</title></head><body><p>Hello world</p></body></html>"
+    response.text = (
+        "<html><head><title>Test Page</title></head>"
+        "<body><p>Hello world</p></body></html>"
+    )
     client.get = AsyncMock(return_value=response)
     return client
 
@@ -55,7 +58,10 @@ class TestScrapeUrl:
         long_text = "a" * 20_000
         response = MagicMock()
         response.status_code = 200
-        response.text = f"<html><head><title>Big</title></head><body><p>{long_text}</p></body></html>"
+        response.text = (
+            f"<html><head><title>Big</title></head>"
+            f"<body><p>{long_text}</p></body></html>"
+        )
         mock_http_client.get = AsyncMock(return_value=response)
         request = ScrapeRequest(url="https://example.com")
         result = await scrape_url(request, http_client=mock_http_client)

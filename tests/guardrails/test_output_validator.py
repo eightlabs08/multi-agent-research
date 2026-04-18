@@ -29,7 +29,14 @@ class TestValidateOutput:
             validate_output(raw, Insight)
 
     def test_wrong_type_raises(self) -> None:
-        raw = json.dumps({"claim": "test", "evidence": "data", "confidence": "not_a_float", "sources": ["a"]})
+        raw = json.dumps(
+            {
+                "claim": "test",
+                "evidence": "data",
+                "confidence": "not_a_float",
+                "sources": ["a"],
+            }
+        )
         with pytest.raises(ValidationError):
             validate_output(raw, Insight)
 

@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from src.agents.supervisor import supervisor_node, route_next, SupervisorDecision
+from src.agents.supervisor import route_next, supervisor_node
 from src.state import ResearchState
 
 

@@ -20,4 +20,4 @@ clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache __pycache__ .coverage htmlcov
 
 run:
-	uvicorn src.server:app --reload --port 8000
+	uvicorn src.server:app --reload --port 8005

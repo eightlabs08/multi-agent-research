@@ -6,9 +6,11 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from src.guardrails.output_validator import strip_markdown_fences
 from src.state import ErrorRecord, ResearchState
 
-_SUPERVISOR_PROMPT = """You are a research supervisor. Analyze the current state and decide what to do next.
+_SUPERVISOR_PROMPT = """You are a research supervisor.
+Analyze the current state and decide what to do next.
 
 Current query: {query}
 Current status: {status}
@@ -17,7 +19,7 @@ Data collected: {data_count} items
 Insights extracted: {insight_count}
 Errors: {error_count}
 
-Respond with JSON:
+Respond with ONLY raw JSON, no markdown fences, no explanation:
 {{
     "next_agent": "scraper" | "analyst" | "writer" | "none",
     "tasks": ["task1", "task2"],
@@ -25,6 +27,7 @@ Respond with JSON:
     "done": true/false
 }}
 """
+
 
 _STATUS_MAP = {
     "scraper": "scraping",
@@ -64,7 +67,8 @@ async def supervisor_node(state: ResearchState, *, llm: Any) -> dict[str, Any]:
 
     try:
         response = await llm.ainvoke(prompt)
-        decision = SupervisorDecision.model_validate_json(response.content)
+        raw = strip_markdown_fences(response.content)
+        decision = SupervisorDecision.model_validate_json(raw)
     except Exception as e:
         return {
             "errors": state["errors"]

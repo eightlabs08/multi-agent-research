@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+
+load_dotenv()
 
 from src.graph import build_research_graph, create_initial_state
 

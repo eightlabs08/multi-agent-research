@@ -17,7 +17,7 @@ def test_load_config_with_all_keys() -> None:
     assert config.anthropic_api_key == "sk-ant-test"
     assert config.tavily_api_key == "tvly-test"
     assert config.openai_api_key is None
-    assert config.port == 8000
+    assert config.port == 8005
     assert config.log_level == "info"
 
 
